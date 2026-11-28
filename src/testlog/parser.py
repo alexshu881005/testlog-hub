@@ -19,6 +19,15 @@ def is_out_of_spec(value, low, high):
     #TODO4
     return False
 
+def to_float(text):
+    """把字串轉成 float; 空字串或轉不了就回傳 None。"""
+    #TODO C-1
+    try:
+        return float(text)
+    except (ValueError,TypeError):
+        return None
+        
+
 
 def read_log(path):
     """讀取測試log,回傳(limits, rows)"""
@@ -36,5 +45,18 @@ def read_log(path):
             else:
                 rows.append(row)
             #TODO C:
-        limits = {}
-        return limits , rows
+        limit = {}
+    for col in low_row:
+        low = to_float(low_row[col])
+        high = to_float(high_row[col])
+        #TODO C-2a: 如果low 和 high 都是 None，跳過這個欄位(用continue)
+        if low is None and high is None:
+            continue
+        #TODO C-2b: 把 (low,high)存進 limits[col]
+        limit[col] = (low,high)
+    return limit, rows
+limits, rows = read_log("data/sample.csv")
+print(limits)
+    
+    
+
