@@ -55,8 +55,6 @@ def read_log(path):
         #TODO C-2b: 把 (low,high)存進 limits[col]
         limit[col] = (low,high)
     return limit, rows
-limits, rows = read_log("data/sample.csv")
-print(limits)
     
     
 
