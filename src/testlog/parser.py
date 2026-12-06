@@ -34,9 +34,10 @@ def read_log(path):
     low_row = None
     high_row = None
     rows = []
-    
     with open(path, encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        columns = reader.fieldnames
+        for row in reader:
             #TODO B
             if row["SN"] == "LowLimit":
                 low_row= row
@@ -46,9 +47,14 @@ def read_log(path):
                 rows.append(row)
             #TODO C:
         limit = {}
-    for col in low_row:
-        low = to_float(low_row[col])
-        high = to_float(high_row[col])
+        
+    if low_row is None:
+        low_row = {}
+    if high_row is None:
+        high_row = {}
+    for col in columns:
+        low = to_float(low_row.get(col))
+        high = to_float(high_row.get(col))
         #TODO C-2a: 如果low 和 high 都是 None，跳過這個欄位(用continue)
         if low is None and high is None:
             continue

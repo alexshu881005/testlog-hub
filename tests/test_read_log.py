@@ -46,3 +46,15 @@ SN0001,3.31,30.5
     limits, rows = read_log(path)
     # TODO 3：Temp 只有下限沒有上限，limits["Temp"] 應該是什麼？
     assert limits["Temp"] == (20 , None)
+    
+    
+    
+    
+def test_read_log_without_low_limit_row(tmp_path):
+    text = """SN,Voltage
+HighLimit,3.40
+SN0001,3.31
+"""
+    path = write_csv(tmp_path, text)
+    limits, rows = read_log(path)
+    assert limits["Voltage"] == (None , 3.40)
