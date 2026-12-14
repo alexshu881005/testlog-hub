@@ -29,10 +29,8 @@ def test_read_log_builds_limits(tmp_path):
 def test_read_log_rows_exclude_spec_rows(tmp_path):
     path = write_csv(tmp_path, SAMPLE)
     limit, rows = read_log(path)
-    #TODO1 
     count = len(rows)
     assert count == 2
-    #TODO2
     assert rows[0]["SN"] == "SN0001"
     
     
@@ -44,8 +42,7 @@ SN0001,3.31,30.5
 """
     path = write_csv(tmp_path, text)
     limits, rows = read_log(path)
-    # TODO 3：Temp 只有下限沒有上限，limits["Temp"] 應該是什麼？
-    assert limits["Temp"] == (20 , None)
+    assert limits["Temp"] == (20.0 , None)
     
     
     
