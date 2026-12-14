@@ -13,13 +13,13 @@ def is_out_of_spec(value, low, high):
         return True
     return False
 
+
 def to_float(text):
     """把字串轉成 float; 空字串或轉不了就回傳 None。"""
     try:
         return float(text)
-    except (ValueError,TypeError):
+    except (ValueError, TypeError):
         return None
-        
 
 
 def read_log(path):
@@ -37,7 +37,7 @@ def read_log(path):
                 high_row = row
             else:
                 rows.append(row)
-    limits = {}      
+    limits = {}
     if low_row is None:
         low_row = {}
     if high_row is None:
@@ -47,8 +47,5 @@ def read_log(path):
         high = to_float(high_row.get(col))
         if low is None and high is None:
             continue
-        limits[col] = (low,high)
+        limits[col] = (low, high)
     return limits, rows
-    
-    
-

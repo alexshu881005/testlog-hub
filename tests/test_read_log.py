@@ -17,23 +17,22 @@ def write_csv(tmp_path, text):
 
 def test_read_log_builds_limits(tmp_path):
     path = write_csv(tmp_path, SAMPLE)
-    limits, rows = read_log(path)
+    limits, _ = read_log(path)
     assert limits == {
         "Voltage": (3.2, 3.4),
         "Current": (0.5, 1.2),
         "Temp": (20.0, 45.0),
     }
-    
-    
-    
+
+
 def test_read_log_rows_exclude_spec_rows(tmp_path):
     path = write_csv(tmp_path, SAMPLE)
-    limit, rows = read_log(path)
+    _, rows = read_log(path)
     count = len(rows)
     assert count == 2
     assert rows[0]["SN"] == "SN0001"
-    
-    
+
+
 def test_read_log_missing_high_limit(tmp_path):
     text = """SN,Voltage,Temp
 LowLimit,3.20,20
@@ -41,17 +40,15 @@ HighLimit,3.40,
 SN0001,3.31,30.5
 """
     path = write_csv(tmp_path, text)
-    limits, rows = read_log(path)
-    assert limits["Temp"] == (20.0 , None)
-    
-    
-    
-    
+    limits, _ = read_log(path)
+    assert limits["Temp"] == (20.0, None)
+
+
 def test_read_log_without_low_limit_row(tmp_path):
     text = """SN,Voltage
 HighLimit,3.40
 SN0001,3.31
 """
     path = write_csv(tmp_path, text)
-    limits, rows = read_log(path)
-    assert limits["Voltage"] == (None , 3.40)
+    limits, _ = read_log(path)
+    assert limits["Voltage"] == (None, 3.40)
