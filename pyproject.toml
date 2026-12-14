@@ -1,2 +1,5 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+[tool.ruff.lint]
+# SIM103：is_out_of_spec 保留 if/return 寫法，讓上下限檢查對稱
+ignore = ["SIM103"]
